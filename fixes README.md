@@ -489,9 +489,9 @@ sudo apt install wakeonlan netcat xdotool gnome-monitor-config
 - `wol` / `wakeonlan` — sends Wake-on-LAN magic packets
 - `nc` (netcat) — sends TCP commands to the TV
 - `xdotool` — detects the Steam Big Picture window
-- `gnome-monitor-config` — switches display outputs (GNOME-specific; replace with `xrandr` for non-GNOME setups)
+- `gnome-monitor-config` — switches display outputs (GNOME-specific)
 - `ryzenadj` *(optional)* — adjusts CPU TDP limits on AMD Ryzen processors
 
 ---
 
-*Tested on Fedora 41, Beelink Mini PC with Intel AX200, Xbox Wireless Controller (Bluetooth), and a Sony TV with SSIP support.*
+*Tested on Fedora 43, Beelink SER5 Mini PC with Intel AX200, Xbox Wireless Controller (Bluetooth), and a Sony TV with SSIP support.*
