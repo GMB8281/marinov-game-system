@@ -1,0 +1,10 @@
+[Unit]
+Description=Vigilante do Gatilho da Steam
+After=default.target
+
+[Service]
+ExecStart=/usr/bin/bash /home/gabrielbaraglio/.config/steam_watcher.sh
+Restart=always
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,1 @@
+SUBSYSTEM=="usb", ATTRS{idVendor}=="8087", ATTRS{idProduct}=="0029", ATTR{power/wakeup}="enabled", ATTR{driver/3-3/power/wakeup}="enabled"

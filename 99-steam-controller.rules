@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="input", ATTRS{name}=="Xbox Wireless Controller", RUN+="/usr/bin/sudo -u gabrielbaraglio /usr/bin/touch /tmp/steam_trigger"

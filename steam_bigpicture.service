@@ -1,0 +1,11 @@
+[Unit]
+Description=Gatilho para Steam Big Picture
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+KillMode=process
+ExecStart=/usr/bin/bash /home/gabrielbaraglio/.SteamBigPicture.sh
+
+[Install]
+WantedBy=default.target
