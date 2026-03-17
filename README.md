@@ -329,12 +329,12 @@ switch_to_monitor() {
 }
 
 is_bigpicture_active() {
-    if ! pgrep -x "steam" > /dev/null; then
-        return 1
-    fi
+    # Tenta encontrar a janela pelo título exato
     if xdotool search --name "Steam - Modo Big Picture" > /dev/null 2>&1; then
         return 0
     fi
+
+    # Tenta encontrar a janela pela classe
     if xdotool search --class "steam" > /dev/null 2>&1; then
         for window_id in $(xdotool search --class "steam" 2>/dev/null); do
             window_name=$(xdotool getwindowname "$window_id" 2>/dev/null)
@@ -343,22 +343,16 @@ is_bigpicture_active() {
             fi
         done
     fi
-    if [ -f "$STEAM_PID_FILE" ]; then
-        local steam_pid
-        steam_pid=$(cat "$STEAM_PID_FILE")
-        if ps -p "$steam_pid" > /dev/null 2>&1; then
-            return 0
-        fi
-    fi
+
     return 1
 }
 
 # Background monitor: waits for Big Picture to close, then reverts everything
 monitor_and_cleanup() {
-    log "Monitor: Waiting for Big Picture to start (up to 10s)..."
+    log "Monitor: Waiting for Big Picture to start (up to 30s)..."
 
     local wait_count=0
-    while [ $wait_count -lt 20 ] && ! is_bigpicture_active; do
+    while [ $wait_count -lt 60 ] && ! is_bigpicture_active; do
         sleep 0.5
         wait_count=$((wait_count + 1))
     done
@@ -433,10 +427,9 @@ exit 0
 ```bash
 systemctl --user daemon-reload
 systemctl --user enable --now steam_watcher.service
-systemctl --user enable steam_bigpicture.service
 ```
 
-> Only the watcher needs `--now` (it should always be running). The Big Picture service is started on demand by the watcher.
+> Only the watcher should be enabled. **Do not enable `steam_bigpicture.service`** — it must not start automatically at login. With `WantedBy=default.target`, enabling it would cause the service to run on every login, triggering the TV and Steam on boot. It is started on demand by the watcher only.
 
 ---
 
